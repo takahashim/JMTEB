@@ -57,17 +57,48 @@ class TestCLIArgumentParsing:
         with patch.object(
             sys,
             "argv",
-            ["prog", "--model_name", "model", "--include", '["JSTS", "JSICK"]'],
+            ["prog", "--model_name", "model", "--include", "JSTS", "JSICK"],
         ):
             args = cli_module.get_args()
             assert args.include == ["JSTS", "JSICK"]
+
+    def test_include_argument_single_task(self):
+        """Test include argument with a single task name."""
+        with patch.object(
+            sys,
+            "argv",
+            ["prog", "--model_name", "model", "--include", "JSTS"],
+        ):
+            args = cli_module.get_args()
+            assert args.include == ["JSTS"]
+
+    def test_include_argument_followed_by_other_option(self):
+        """Test that an option after a space-separated list is not consumed as a task name."""
+        with patch.object(
+            sys,
+            "argv",
+            [
+                "prog",
+                "--model_name",
+                "model",
+                "--include",
+                "JSTS",
+                "JSICK",
+                "JaqketRetrieval",
+                "--save_path",
+                "my_results",
+            ],
+        ):
+            args = cli_module.get_args()
+            assert args.include == ["JSTS", "JSICK", "JaqketRetrieval"]
+            assert args.save_path == "my_results"
 
     def test_exclude_argument(self):
         """Test exclude argument for task filtering."""
         with patch.object(
             sys,
             "argv",
-            ["prog", "--model_name", "model", "--exclude", '["JSTS"]'],
+            ["prog", "--model_name", "model", "--exclude", "JSTS"],
         ):
             args = cli_module.get_args()
             assert args.exclude == ["JSTS"]
@@ -82,7 +113,8 @@ class TestCLIArgumentParsing:
                 "--model_name",
                 "model",
                 "--task_types",
-                '["Retrieval", "Classification"]',
+                "Retrieval",
+                "Classification",
             ],
         ):
             args = cli_module.get_args()
@@ -218,7 +250,8 @@ class TestCLIExecution:
                 "--model_name",
                 "model",
                 "--include",
-                '["JSTS", "JSICK"]',
+                "JSTS",
+                "JSICK",
             ],
         ):
             cli_module.main()
@@ -238,7 +271,7 @@ class TestCLIExecution:
         with patch.object(
             sys,
             "argv",
-            ["prog", "--model_name", "model", "--task_types", '["STS"]'],
+            ["prog", "--model_name", "model", "--task_types", "STS"],
         ):
             cli_module.main()
 
@@ -426,7 +459,7 @@ class TestCLITaskFiltering:
         with patch.object(
             sys,
             "argv",
-            ["prog", "--model_name", "model", "--exclude", '["JSTS"]'],
+            ["prog", "--model_name", "model", "--exclude", "JSTS"],
         ):
             cli_module.main()
 
@@ -483,7 +516,8 @@ class TestCLIIntegration:
                 "--save_path",
                 "results",
                 "--include",
-                '["JSTS", "JSICK"]',
+                "JSTS",
+                "JSICK",
             ],
         ):
             cli_module.main()

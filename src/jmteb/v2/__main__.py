@@ -49,21 +49,24 @@ def get_args():
     # Task selection
     parser.add_argument(
         "--include",
-        type=list[str],
+        nargs="+",
+        type=str,
         default=None,
         help="List of task names to include in evaluation",
     )
     parser.add_argument(
         "--exclude",
-        type=list[str],
+        nargs="+",
+        type=str,
         default=None,
         help="List of task names to exclude from evaluation",
     )
     parser.add_argument(
         "--task_types",
-        type=list[str],
+        nargs="+",
+        type=str,
         default=None,
-        help="List of task types to evaluate (e.g., ['Retrieval', 'Classification'])",
+        help="List of task types to evaluate (e.g., Retrieval Classification)",
     )
 
     # Configuration files
